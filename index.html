@@ -41,9 +41,9 @@ body.light .match-head{border-color:var(--line)}
 <main class="wrap">
 <section class="hero"><h1 data-fa="دنیای فوتبال، یک‌جا ⚽" data-en="Football, all in one place ⚽">دنیای فوتبال، یک‌جا ⚽</h1><p data-fa="نتایج زنده، برنامه مسابقات و لحظه‌های مهم فوتبال" data-en="Live scores, fixtures and the moments that matter">نتایج زنده، برنامه مسابقات و لحظه‌های مهم فوتبال</p></section>
 <section class="stats">
- <div class="stat"><strong id="total">۰</strong><span>کل مسابقات</span></div>
- <div class="stat"><strong id="liveCount">۰</strong><span>در حال برگزاری</span></div>
- <div class="stat"><strong id="goals">۰</strong><span>گل‌های ثبت‌شده</span></div>
+ <div class="stat"><strong id="total">۰</strong><span data-fa="کل مسابقات" data-en="Total matches">کل مسابقات</span></div>
+ <div class="stat"><strong id="liveCount">۰</strong><span data-fa="در حال برگزاری" data-en="Live now">در حال برگزاری</span></div>
+ <div class="stat"><strong id="goals">۰</strong><span data-fa="گل‌های ثبت‌شده" data-en="Goals scored">گل‌های ثبت‌شده</span></div>
 </section>
 <div class="section"><h2 data-fa="مسابقات فوتبال" data-en="Football matches">مسابقات فوتبال</h2><button class="refresh" id="refresh">↻ بروزرسانی</button></div>
 <div class="scroller" id="days">
@@ -64,7 +64,7 @@ let lightMode = localStorage.getItem("fotnama-theme") === "light";
 const words = {
  "آماده اتصال":"Ready to connect","در حال اتصال":"Connecting","متصل به داده‌ها":"Connected","اتصال ناقص":"Partial connection","خطا در اتصال":"Connection error",
  "در حال دریافت...":"Loading...","↻ بروزرسانی":"↻ Refresh","در حال دریافت مسابقات فوتبال...":"Loading football matches...",
- "در حال دریافت مسابقات پنج روز...":"Loading five days of matches...","برای این روز و این فیلتر، مسابقه‌ای از رقابت‌های منتخب پیدا نشد.":"No selected competitions found for this day and filter.",
+ "در حال دریافت مسابقات پنج روز...":"Loading five days of matches...","${language === "fa" ? "برای این روز و این فیلتر، مسابقه‌ای از رقابت‌های منتخب پیدا نشد." : "No selected matches found for this day and filter."}":"No selected competitions found for this day and filter.",
  "دریافت اطلاعات انجام نشد.":"Could not load match data.","خطای ناشناخته":"Unknown error","زمان نامشخص":"Time TBA",
  "زنده":"LIVE","پایان‌یافته":"Full time","شروع‌نشده":"Not started","بازی مهم":"Key match","مسابقات فوتبال":"Football matches",
  "لیگ برتر ایران":"Iran Pro League","لیگ برتر انگلیس":"Premier League","لالیگا اسپانیا":"La Liga","سری آ ایتالیا":"Serie A",
@@ -81,7 +81,7 @@ function applyLanguage(){
  $("themeToggle").textContent = lightMode ? "☾" : "☀";
  $("themeToggle").title = language === "fa" ? "تغییر پوسته" : "Toggle theme";
  $("connection").textContent = tr($("connection").dataset.faText || $("connection").textContent);
- if (state.matches.length) render();
+ if (state.matches.length) render();\n if (!$("updated").textContent || $("updated").textContent === "در انتظار دریافت اطلاعات") $("updated").textContent = language === "fa" ? "در انتظار دریافت اطلاعات" : "Waiting for data";\n if (!$("refresh").disabled) $("refresh").textContent = language === "fa" ? "↻ بروزرسانی" : "↻ Refresh";
 }
 function applyTheme(){
  document.body.classList.toggle("light", lightMode);
@@ -393,8 +393,8 @@ async function loadMatches() {
  state.loading = true;
  $("refresh").disabled = true;
  $("refresh").textContent = language === "fa" ? "در حال دریافت..." : "Loading...";
- $("matches").innerHTML = `<div class="notice">در حال دریافت مسابقات پنج روز...</div>`;
- $("connection").textContent = "در حال اتصال";
+ $("matches").innerHTML = `<div class="notice">${language === "fa" ? "در حال دریافت مسابقات پنج روز..." : "Loading five days of matches..."}</div>`;
+ $("connection").textContent = tr("در حال اتصال");
  try {
   const results = await Promise.allSettled(DAY_OFFSETS.map(fetchDay));
   const successes = results.filter(item => item.status === "fulfilled");
@@ -408,17 +408,17 @@ async function loadMatches() {
    if (seen.has(key)) return false;
    seen.add(key); return true;
   });
-  $("total").textContent = toFa(state.matches.length);
-  $("liveCount").textContent = toFa(state.matches.filter(item=>item.state==="live").length);
-  $("goals").textContent = toFa(state.matches.reduce((sum,item)=>sum+(item.homeScore||0)+(item.awayScore||0),0));
-  $("updated").textContent = `${toFa(combined.length)} دریافتی · ${toFa(state.matches.length)} منتخب · ${new Date().toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}`;
-  $("connection").textContent = errors.length ? "اتصال ناقص" : "متصل به داده‌ها";
+  $("total").textContent = language === "fa" ? toFa(state.matches.length) : state.matches.length.toLocaleString("en-US");
+  $("liveCount").textContent = language === "fa" ? toFa(state.matches.filter(item=>item.state==="live").length) : state.matches.filter(item=>item.state==="live").length.toLocaleString("en-US");
+  $("goals").textContent = language === "fa" ? toFa(state.matches.reduce((sum,item)=>sum+(item.homeScore||0)+(item.awayScore||0),0)) : state.matches.reduce((sum,item)=>sum+(item.homeScore||0)+(item.awayScore||0),0).toLocaleString("en-US");
+  $("updated").textContent = language === "fa" ? `${toFa(combined.length)} دریافتی · ${toFa(state.matches.length)} منتخب · ${new Date().toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}` : `${combined.length} received · ${state.matches.length} selected · ${new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}`;
+  $("connection").textContent = tr(errors.length ? "اتصال ناقص" : "متصل به داده‌ها");
   render();
   if (errors.length && !combined.length) throw errors[0].reason;
  } catch (error) {
   console.error("Fotnama loading error:",error);
-  $("connection").textContent = "خطا در اتصال";
-  $("matches").innerHTML = `<div class="notice error">دریافت اطلاعات انجام نشد.<br>${safeHTML(error.message || "خطای ناشناخته")}<br><button class="refresh" id="retry">تلاش مجدد</button></div>`;
+  $("connection").textContent = tr("خطا در اتصال");
+  $("matches").innerHTML = `<div class="notice error">${language === "fa" ? "دریافت اطلاعات انجام نشد." : "Could not load match data."}<br>${safeHTML(error.message || "Unknown error")}<br><button class="refresh" id="retry">${language === "fa" ? "تلاش مجدد" : "Try again"}</button></div>`;
   $("retry").addEventListener("click",loadMatches);
  } finally {
   state.loading = false;
