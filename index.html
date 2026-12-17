@@ -73,10 +73,12 @@ const tr = value => language === "en" ? (words[value] || value) : (Object.entrie
 function applyLanguage(){
  document.documentElement.lang = language;
  document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+ document.body.classList.toggle("lang-en", language === "en");
+ document.body.classList.toggle("lang-fa", language === "fa");
  document.body.style.fontFamily = language === "fa" ? "var(--font-fa),system-ui,sans-serif" : "var(--font-en),Arial,sans-serif";
  document.querySelectorAll("[data-fa][data-en]").forEach(el => el.textContent = el.dataset[language === "fa" ? "fa" : "en"]);
- $("languageToggle").textContent = language === "fa" ? "EN" : "فا";
- $("languageToggle").title = language === "fa" ? "Switch to English" : "تغییر به فارسی";
+ $("languageToggle").title = language === "fa" ? "تغییر زبان به انگلیسی" : "Switch language to Persian";
+ $("languageToggle").setAttribute("aria-label", $("languageToggle").title);
  $("themeToggle").textContent = lightMode ? "☾" : "☀";
  $("themeToggle").title = language === "fa" ? "تغییر پوسته" : "Toggle theme";
  $("connection").textContent = tr($("connection").dataset.faText || $("connection").textContent);
