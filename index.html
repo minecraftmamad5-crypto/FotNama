@@ -81,7 +81,9 @@ function applyLanguage(){
  $("themeToggle").textContent = lightMode ? "☾" : "☀";
  $("themeToggle").title = language === "fa" ? "تغییر پوسته" : "Toggle theme";
  $("connection").textContent = tr($("connection").dataset.faText || $("connection").textContent);
- if (state.matches.length) render();\n if (!$("updated").textContent || $("updated").textContent === "در انتظار دریافت اطلاعات") $("updated").textContent = language === "fa" ? "در انتظار دریافت اطلاعات" : "Waiting for data";\n if (!$("refresh").disabled) $("refresh").textContent = language === "fa" ? "↻ بروزرسانی" : "↻ Refresh";
+ if (state.matches.length) render();
+ if (!$("updated").textContent || $("updated").textContent === "در انتظار دریافت اطلاعات") $("updated").textContent = language === "fa" ? "در انتظار دریافت اطلاعات" : "Waiting for data";
+ if (!$("refresh").disabled) $("refresh").textContent = language === "fa" ? "↻ بروزرسانی" : "↻ Refresh";
 }
 function applyTheme(){
  document.body.classList.toggle("light", lightMode);
