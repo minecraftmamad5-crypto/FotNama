@@ -438,6 +438,18 @@ document.querySelectorAll("[data-bottom]").forEach(button => button.addEventList
  state.filter = button.dataset.bottom; updateChips(); render();
 }));
 $("refresh").addEventListener("click",loadMatches);
+$("languageToggle").addEventListener("click", () => {
+ language = language === "fa" ? "en" : "fa";
+ localStorage.setItem("fotnama-language", language);
+ applyLanguage();
+ updateChips();
+});
+$("themeToggle").addEventListener("click", () => {
+ lightMode = !lightMode;
+ applyTheme();
+});
+applyTheme();
+applyLanguage();
 updateChips();
 loadMatches();
 setInterval(() => { if (!document.hidden) loadMatches(); },180000);
