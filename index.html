@@ -70,7 +70,7 @@ const words = {
  "لیگ برتر ایران":"Iran Pro League","لیگ برتر انگلیس":"Premier League","لالیگا اسپانیا":"La Liga","سری آ ایتالیا":"Serie A",
  "بوندس‌لیگای آلمان":"Bundesliga","لوشامپیونه فرانسه":"Ligue 1","لیگ قهرمانان اروپا":"UEFA Champions League","لیگ اروپا":"Europa League","لیگ کنفرانس اروپا":"Conference League"
 };
-const tr = value => language === "en" ? (words[value] || value) : value;
+const tr = value => language === "en" ? (words[value] || value) : (Object.entries(words).find(([fa,en]) => en === value)?.[0] || value);
 function applyLanguage(){
  document.documentElement.lang = language;
  document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
