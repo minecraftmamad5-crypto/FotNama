@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#080d18">
 <title>فوت‌نما | دنیای فوتبال</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{--bg:#080d18;--panel:#111b2d;--panel2:#142239;--line:#2b3a50;--txt:#edf4ff;--muted:#8494aa;--cyan:#00dff5;--green:#00d99a;--red:#ff7188}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Vazirmatn,system-ui,sans-serif}
-header{padding:20px 16px 12px}.head,.wrap{width:min(100%,850px);margin:auto}.head{display:flex;justify-content:space-between;align-items:center}.brand{font-size:24px;font-weight:800;color:var(--cyan)}.brand b{color:#fff}.connection{font-size:11px;color:var(--muted)}.connection:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:7px}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--font-fa:'Vazirmatn';--font-en:'Inter';--bg:#080d18;--panel:#111b2d;--panel2:#142239;--line:#2b3a50;--txt:#edf4ff;--muted:#8494aa;--cyan:#00dff5;--green:#00d99a;--red:#ff7188}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font-fa),system-ui,sans-serif}
+header{padding:20px 16px 12px}.head,.wrap{width:min(100%,850px);margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.head-actions{display:flex;align-items:center;gap:8px}.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--txt);display:grid;place-items:center;font-size:17px}.icon-btn:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.brand{font-size:24px;font-weight:800;color:var(--cyan)}.brand b{color:#fff}.connection{font-size:11px;color:var(--muted)}.connection:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:7px}
 .wrap{padding:8px 14px 100px}.hero{padding:21px 18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(130deg,#172943,#0d1728);margin-bottom:15px}.hero h1{font-size:21px;margin:0 0 5px}.hero p{margin:0;color:var(--muted);font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0 21px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px 5px;text-align:center}.stat strong{display:block;color:var(--cyan);font-size:23px}.stat span{font-size:11px;color:var(--muted)}
 .section{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 3px 11px}.section h2{font-size:17px;margin:0}.section small{font-size:11px;color:var(--muted)}
@@ -22,31 +22,73 @@ button{font:inherit;cursor:pointer}.refresh{border:0;background:var(--cyan);colo
 .notice{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:2}.notice.error{color:#ff9aab}.notice button{margin-top:12px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b1423f2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:11px 6px calc(11px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.bottom button{border:0;background:none;color:var(--muted);font-size:12px}.bottom button.active{color:var(--cyan)}
 footer{text-align:center;padding:20px;color:#718198;font-size:10px}footer a{color:var(--cyan);text-decoration:none}
 @media(min-width:600px){.wrap{padding-top:18px}.match{padding:16px 18px}.team-name{font-size:13px}}
+
+/* Responsive layout and appearance controls */
+body{transition:background .2s,color .2s}
+body.light{--bg:#f3f6fb;--panel:#fff;--panel2:#edf2f8;--line:#d9e1ec;--txt:#172337;--muted:#68778d;--cyan:#008da5;--green:#07966f;--red:#d94b68}
+body.light .hero{background:linear-gradient(130deg,#e4f2f7,#fff)}
+body.light .match{background:linear-gradient(145deg,#fff,#f7f9fc)}
+body.light .bottom{background:#ffffffed}
+body.light .brand b{color:#172337}
+body.light .chip.active{background:#e0f7fa}
+body.light .match-head{border-color:var(--line)}
+@media(max-width:520px){header{padding:14px 12px 8px}.brand{font-size:20px}.connection{font-size:10px}.icon-btn{width:35px;height:35px}.wrap{padding:8px 11px 90px}.hero{padding:17px 14px}.hero h1{font-size:18px}.section h2{font-size:15px}.section{align-items:flex-start}.refresh{padding:9px 12px}.teams{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);gap:3px}.team{gap:5px}.crest,.fallback{width:25px;flex-basis:25px}.team-name{font-size:10px}.score{font-size:17px}.match{padding:11px}.bottom{padding-top:9px}.bottom button{font-size:11px}}
+@media(max-width:360px){.connection{display:none}.head-actions{gap:5px}.team-name{font-size:9px}.teams{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)}.crest,.fallback{width:22px;flex-basis:22px}}
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand">FOT<b>NAMA</b></div><div class="connection" id="connection">آماده اتصال</div></div></header>
+<header><div class="head"><div class="brand">FOT<b>NAMA</b></div><div class="head-actions"><div class="connection" id="connection">آماده اتصال</div><button class="icon-btn" id="languageToggle" type="button" aria-label="Switch language" title="English">EN</button><button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark mode" title="تغییر پوسته">☀</button></div></div></header>
 <main class="wrap">
-<section class="hero"><h1>دنیای فوتبال، یک‌جا ⚽</h1><p>نتایج زنده، برنامه مسابقات و لحظه‌های مهم فوتبال</p></section>
+<section class="hero"><h1 data-fa="دنیای فوتبال، یک‌جا ⚽" data-en="Football, all in one place ⚽">دنیای فوتبال، یک‌جا ⚽</h1><p data-fa="نتایج زنده، برنامه مسابقات و لحظه‌های مهم فوتبال" data-en="Live scores, fixtures and the moments that matter">نتایج زنده، برنامه مسابقات و لحظه‌های مهم فوتبال</p></section>
 <section class="stats">
  <div class="stat"><strong id="total">۰</strong><span>کل مسابقات</span></div>
  <div class="stat"><strong id="liveCount">۰</strong><span>در حال برگزاری</span></div>
  <div class="stat"><strong id="goals">۰</strong><span>گل‌های ثبت‌شده</span></div>
 </section>
-<div class="section"><h2>مسابقات فوتبال</h2><button class="refresh" id="refresh">↻ بروزرسانی</button></div>
+<div class="section"><h2 data-fa="مسابقات فوتبال" data-en="Football matches">مسابقات فوتبال</h2><button class="refresh" id="refresh">↻ بروزرسانی</button></div>
 <div class="scroller" id="days">
- <button class="chip" data-day="-2">دو روز قبل</button><button class="chip" data-day="-1">دیروز</button><button class="chip active" data-day="0">امروز</button><button class="chip" data-day="1">فردا</button><button class="chip" data-day="2">دو روز بعد</button>
+ <button class="chip" data-day="-2" data-fa="دو روز قبل" data-en="2 days ago">دو روز قبل</button><button class="chip" data-day="-1" data-fa="دیروز" data-en="Yesterday">دیروز</button><button class="chip active" data-day="0" data-fa="امروز" data-en="Today">امروز</button><button class="chip" data-day="1" data-fa="فردا" data-en="Tomorrow">فردا</button><button class="chip" data-day="2" data-fa="دو روز بعد" data-en="In 2 days">دو روز بعد</button>
 </div>
 <div class="scroller" id="filters">
- <button class="chip active" data-filter="all">همه</button><button class="chip" data-filter="live">زنده</button><button class="chip" data-filter="upcoming">پیش‌رو</button><button class="chip" data-filter="finished">تمام‌شده</button>
+ <button class="chip active" data-filter="all" data-fa="همه" data-en="All">همه</button><button class="chip" data-filter="live" data-fa="زنده" data-en="Live">زنده</button><button class="chip" data-filter="upcoming" data-fa="پیش‌رو" data-en="Upcoming">پیش‌رو</button><button class="chip" data-filter="finished" data-fa="تمام‌شده" data-en="Finished">تمام‌شده</button>
 </div>
 <div class="section"><h2 id="listTitle">مسابقات امروز</h2><small id="updated">در انتظار دریافت اطلاعات</small></div>
 <div id="matches" class="list"><div class="notice">در حال دریافت مسابقات فوتبال...</div></div>
 </main>
 <footer>داده‌های مسابقات از <a href="https://sportscore.com/" target="_blank" rel="dofollow">SportScore</a> دریافت می‌شود.</footer>
-<nav class="bottom"><button class="active" data-bottom="all">🏠 خانه</button><button data-bottom="live">🔴 زنده</button><button data-bottom="upcoming">📅 برنامه</button><button data-bottom="finished">🏆 نتایج</button></nav>
+<nav class="bottom"><button class="active" data-bottom="all" data-fa="🏠 خانه" data-en="🏠 Home">🏠 خانه</button><button data-bottom="live" data-fa="🔴 زنده" data-en="🔴 Live">🔴 زنده</button><button data-bottom="upcoming" data-fa="📅 برنامه" data-en="📅 Fixtures">📅 برنامه</button><button data-bottom="finished" data-fa="🏆 نتایج" data-en="🏆 Results">🏆 نتایج</button></nav>
 <script>
 "use strict";
+let language = localStorage.getItem("fotnama-language") === "en" ? "en" : "fa";
+let lightMode = localStorage.getItem("fotnama-theme") === "light";
+const words = {
+ "آماده اتصال":"Ready to connect","در حال اتصال":"Connecting","متصل به داده‌ها":"Connected","اتصال ناقص":"Partial connection","خطا در اتصال":"Connection error",
+ "در حال دریافت...":"Loading...","↻ بروزرسانی":"↻ Refresh","در حال دریافت مسابقات فوتبال...":"Loading football matches...",
+ "در حال دریافت مسابقات پنج روز...":"Loading five days of matches...","برای این روز و این فیلتر، مسابقه‌ای از رقابت‌های منتخب پیدا نشد.":"No selected competitions found for this day and filter.",
+ "دریافت اطلاعات انجام نشد.":"Could not load match data.","خطای ناشناخته":"Unknown error","زمان نامشخص":"Time TBA",
+ "زنده":"LIVE","پایان‌یافته":"Full time","شروع‌نشده":"Not started","بازی مهم":"Key match","مسابقات فوتبال":"Football matches",
+ "لیگ برتر ایران":"Iran Pro League","لیگ برتر انگلیس":"Premier League","لالیگا اسپانیا":"La Liga","سری آ ایتالیا":"Serie A",
+ "بوندس‌لیگای آلمان":"Bundesliga","لوشامپیونه فرانسه":"Ligue 1","لیگ قهرمانان اروپا":"UEFA Champions League","لیگ اروپا":"Europa League","لیگ کنفرانس اروپا":"Conference League"
+};
+const tr = value => language === "en" ? (words[value] || value) : value;
+function applyLanguage(){
+ document.documentElement.lang = language;
+ document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+ document.body.style.fontFamily = language === "fa" ? "var(--font-fa),system-ui,sans-serif" : "var(--font-en),Arial,sans-serif";
+ document.querySelectorAll("[data-fa][data-en]").forEach(el => el.textContent = el.dataset[language === "fa" ? "fa" : "en"]);
+ $("languageToggle").textContent = language === "fa" ? "EN" : "فا";
+ $("languageToggle").title = language === "fa" ? "Switch to English" : "تغییر به فارسی";
+ $("themeToggle").textContent = lightMode ? "☾" : "☀";
+ $("themeToggle").title = language === "fa" ? "تغییر پوسته" : "Toggle theme";
+ $("connection").textContent = tr($("connection").dataset.faText || $("connection").textContent);
+ if (state.matches.length) render();
+}
+function applyTheme(){
+ document.body.classList.toggle("light", lightMode);
+ $("themeToggle").textContent = lightMode ? "☾" : "☀";
+ localStorage.setItem("fotnama-theme", lightMode ? "light" : "dark");
+}
+
 
 /* فوت‌نما - نسخه بازنویسی‌شده؛ تمام توابع مورد استفاده در همین فایل تعریف شده‌اند. */
 const API_URL = "https://sportscore.com/api/v1/fixtures/";
@@ -301,7 +343,7 @@ function safeHTML(value) {
 }
 function formatKickoff(date) {
  if (!date) return "زمان نامشخص";
- return `${date.toLocaleDateString("fa-IR",{day:"numeric",month:"short"})} · ${date.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}`;
+ return language === "fa" ? `${date.toLocaleDateString("fa-IR",{day:"numeric",month:"short"})} · ${date.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}` : `${date.toLocaleDateString("en-GB",{day:"numeric",month:"short"})} · ${date.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}`;
 }
 function teamMarkup(team, reverse=false) {
  const img = team.logo ? `<img class="crest" src="${safeHTML(team.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="fallback">⚽</span>`;
@@ -309,12 +351,12 @@ function teamMarkup(team, reverse=false) {
 }
 function matchMarkup(match) {
  const scoreExists = match.homeScore !== null || match.awayScore !== null;
- const score = scoreExists ? `${match.homeScore ?? "۰"} - ${match.awayScore ?? "۰"}` : "VS";
+ const score = scoreExists ? `${language === "fa" ? toFa(match.homeScore ?? 0) : (match.homeScore ?? 0)} - ${language === "fa" ? toFa(match.awayScore ?? 0) : (match.awayScore ?? 0)}` : "VS";
  const date = match.date ? formatKickoff(match.date) : "زمان نامشخص";
- const tag = match.isImportantTeam ? `<span class="state-tag">بازی مهم</span>` : "";
+ const tag = match.isImportantTeam ? `<span class="state-tag">${safeHTML(tr("بازی مهم"))}</span>` : "";
  return `<article class="match ${match.state==="live"?"live":""}">
   <div class="match-head"><span class="league">${safeHTML(match.competition)}</span><span class="kickoff">${safeHTML(date)}</span>${tag}</div>
-  <div class="teams">${teamMarkup(match.home)}<div class="score">${safeHTML(score)}<span class="status ${match.state}">${safeHTML(match.statusLabel)}</span></div>${teamMarkup(match.away,true)}</div>
+  <div class="teams">${teamMarkup(match.home)}<div class="score">${safeHTML(score)}<span class="status ${match.state}">${safeHTML(tr(match.statusLabel))}</span></div>${teamMarkup(match.away,true)}</div>
  </article>`;
 }
 function updateChips() {
@@ -323,8 +365,8 @@ function updateChips() {
  document.querySelectorAll("[data-bottom]").forEach(btn => btn.classList.toggle("active",btn.dataset.bottom===state.filter));
 }
 function render() {
- const dayTitles = {"-2":"دو روز قبل","-1":"دیروز","0":"امروز","1":"فردا","2":"دو روز بعد"};
- const filterTitles = {all:"تمام مسابقات",live:"مسابقات زنده",upcoming:"بازی‌های پیش‌رو",finished:"نتایج نهایی"};
+ const dayTitles = language === "fa" ? {"-2":"دو روز قبل","-1":"دیروز","0":"امروز","1":"فردا","2":"دو روز بعد"} : {"-2":"2 days ago","-1":"Yesterday","0":"Today","1":"Tomorrow","2":"In 2 days"};
+ const filterTitles = language === "fa" ? {all:"تمام مسابقات",live:"مسابقات زنده",upcoming:"بازی‌های پیش‌رو",finished:"نتایج نهایی"} : {all:"All matches",live:"Live matches",upcoming:"Upcoming",finished:"Final results"};
  $("listTitle").textContent = `${filterTitles[state.filter]} · ${dayTitles[state.day]}`;
  let list = state.matches.filter(item => item.offset === state.day);
  if (state.filter !== "all") list = list.filter(item => item.state === state.filter);
@@ -350,7 +392,7 @@ async function loadMatches() {
  if (state.loading) return;
  state.loading = true;
  $("refresh").disabled = true;
- $("refresh").textContent = "در حال دریافت...";
+ $("refresh").textContent = language === "fa" ? "در حال دریافت..." : "Loading...";
  $("matches").innerHTML = `<div class="notice">در حال دریافت مسابقات پنج روز...</div>`;
  $("connection").textContent = "در حال اتصال";
  try {
@@ -381,7 +423,7 @@ async function loadMatches() {
  } finally {
   state.loading = false;
   $("refresh").disabled = false;
-  $("refresh").textContent = "↻ بروزرسانی";
+  $("refresh").textContent = language === "fa" ? "↻ بروزرسانی" : "↻ Refresh";
  }
 }
 document.querySelectorAll("[data-day]").forEach(button => button.addEventListener("click",() => {
