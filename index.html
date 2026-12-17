@@ -55,7 +55,7 @@ body.light .match-head{border-color:var(--line)}
 <div class="section"><h2 id="listTitle">مسابقات امروز</h2><small id="updated">در انتظار دریافت اطلاعات</small></div>
 <div id="matches" class="list"><div class="notice">در حال دریافت مسابقات فوتبال...</div></div>
 </main>
-<footer>داده‌های مسابقات از <a href="https://sportscore.com/" target="_blank" rel="dofollow">SportScore</a> دریافت می‌شود.</footer>
+<footer><span data-fa="داده‌های مسابقات از" data-en="Match data provided by">داده‌های مسابقات از</span> <a href="https://sportscore.com/" target="_blank" rel="dofollow">SportScore</a> <span data-fa="دریافت می‌شود." data-en="">دریافت می‌شود.</span></footer>
 <nav class="bottom"><button class="active" data-bottom="all" data-fa="🏠 خانه" data-en="🏠 Home">🏠 خانه</button><button data-bottom="live" data-fa="🔴 زنده" data-en="🔴 Live">🔴 زنده</button><button data-bottom="upcoming" data-fa="📅 برنامه" data-en="📅 Fixtures">📅 برنامه</button><button data-bottom="finished" data-fa="🏆 نتایج" data-en="🏆 Results">🏆 نتایج</button></nav>
 <script>
 "use strict";
@@ -375,7 +375,7 @@ function render() {
   return Number(b.isIranMatch)-Number(a.isIranMatch) || Number(b.isImportantTeam)-Number(a.isImportantTeam) || rank[a.state]-rank[b.state] || ((a.date?.getTime()||0)-(b.date?.getTime()||0));
  });
  if (!list.length) {
-  $("matches").innerHTML = `<div class="notice">برای این روز و این فیلتر، مسابقه‌ای از رقابت‌های منتخب پیدا نشد.</div>`;
+  $("matches").innerHTML = `<div class="notice">${language === "fa" ? "برای این روز و این فیلتر، مسابقه‌ای از رقابت‌های منتخب پیدا نشد." : "No selected matches found for this day and filter."}</div>`;
   return;
  }
  $("matches").innerHTML = list.map(matchMarkup).join("");
